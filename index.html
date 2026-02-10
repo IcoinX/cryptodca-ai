@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoDCA AI - Automated Crypto Investing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .glow { box-shadow: 0 0 40px rgba(245,87,108,0.5); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Hero -->
+    <div class="container mx-auto px-6 py-20 text-center">
+        <h1 class="text-6xl font-extrabold mb-6">CryptoDCA AI</h1>
+        <p class="text-2xl mb-4 opacity-90">Automated Dollar Cost Averaging</p>
+        <p class="text-lg mb-8 opacity-75">Buy crypto automatically • Never miss a dip • Base Network</p>
+        
+        <div class="flex justify-center gap-4 mb-12">
+            <a href="https://5191911114531.gumroad.com/l/ogohb" class="bg-white text-pink-600 px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition glow">
+                🚀 Start Auto-Investing - $19/mo
+            </a>
+            <button onclick="connectWallet()" class="glass px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition flex items-center gap-2">
+                <span id="wallet-btn">🦊 Connect MetaMask</span>
+            </button>
+        </div>
+        
+        <!-- Stats -->
+        <div class="glass rounded-2xl p-8 max-w-4xl mx-auto grid md:grid-cols-3 gap-6">
+            <div>
+                <p class="text-4xl font-bold">$0.01</p>
+                <p class="opacity-75">Avg Transaction Fee</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold">24/7</p>
+                <p class="opacity-75">Auto-Trading</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold">Base</p>
+                <p class="opacity-75">Network</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="bg-white text-gray-800 py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">How DCA Works</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">1️⃣</div>
+                    <h3 class="text-xl font-bold mb-2">Connect Wallet</h3>
+                    <p>Link your MetaMask wallet securely</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">2️⃣</div>
+                    <h3 class="text-xl font-bold mb-2">Choose Strategy</h3>
+                    <p>Set amount and frequency (daily/weekly)</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">3️⃣</div>
+                    <h3 class="text-xl font-bold mb-2">We Buy</h3>
+                    <p>Automatic purchases at optimal times</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">4️⃣</div>
+                    <h3 class="text-xl font-bold mb-2">Track Growth</h3>
+                    <p>Monitor your portfolio performance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="py-20 gradient-bg">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-12">Pricing</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="glass rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                    <p class="text-4xl font-bold mb-4">$19<span class="text-lg">/mo</span></p>
+                    <ul class="text-left space-y-2 mb-6">
+                        <li>✅ 1 DCA strategy</li>
+                        <li>✅ Daily/weekly buys</li>
+                        <li>✅ Portfolio tracking</li>
+                        <li>✅ Email reports</li>
+                    </ul>
+                    <a href="https://5191911114531.gumroad.com/l/ogohb" class="block bg-white text-pink-600 px-6 py-3 rounded-full font-bold hover:scale-105 transition">
+                        Get Started
+                    </a>
+                </div>
+                <div class="glass rounded-2xl p-8 glow">
+                    <h3 class="text-2xl font-bold mb-2">Pro 🔥</h3>
+                    <p class="text-4xl font-bold mb-4">$49<span class="text-lg">/mo</span></p>
+                    <ul class="text-left space-y-2 mb-6">
+                        <li>✅ Unlimited strategies</li>
+                        <li>✅ Advanced analytics</li>
+                        <li>✅ Multiple wallets</li>
+                        <li>✅ Priority support</li>
+                    </ul>
+                    <a href="https://5191911114531.gumroad.com/l/ogohb" class="block bg-white text-pink-600 px-6 py-3 rounded-full font-bold hover:scale-105 transition">
+                        Get Pro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Connect Script -->
+    <script>
+        async function connectWallet() {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    const account = accounts[0];
+                    document.getElementById('wallet-btn').textContent = '✅ ' + account.substring(0, 6) + '...' + account.substring(38);
+                } catch (error) {
+                    console.error(error);
+                    alert('Connection failed. Please try again.');
+                }
+            } else {
+                alert('MetaMask not detected. Please install MetaMask extension.');
+            }
+        }
+    </script>
+
+    <footer class="gradient-bg py-8 text-center opacity-75">
+        <p>© 2026 CryptoDCA AI. All rights reserved. Built on Base Network.</p>
+    </footer>
+</body>
+</html>
